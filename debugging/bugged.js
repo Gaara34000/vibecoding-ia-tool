@@ -1,4 +1,4 @@
-// Script bugge pour le Projet 01
+// Script corrige pour le Projet 01
 // Calcule la moyenne des temps (en minutes) par categorie de tache
 
 const taskGroups = [
@@ -8,6 +8,10 @@ const taskGroups = [
 ];
 
 function computeAverage(values) {
+  if (values.length === 0) {
+    return null;
+  }
+
   let total = 0;
   for (let index = 0; index < values.length; index++) {
     total += values[index];
@@ -16,10 +20,10 @@ function computeAverage(values) {
 }
 
 function displaySummaries(groups) {
-  for (let i = 0; i <= groups.length; i++) {
-    const group = groups[i];
+  for (const group of groups) {
     const average = computeAverage(group.durations);
-    console.log(`${group.name} -> Moyenne : ${average.toFixed(1)} min`);
+    const result = average === null ? "Aucune donnée" : `${average.toFixed(1)} min`;
+    console.log(`${group.name} -> Moyenne : ${result}`);
   }
 }
 

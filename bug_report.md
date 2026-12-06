@@ -29,3 +29,38 @@ TypeError: Cannot read properties of undefined (reading 'durations')
 ```
 
 La trace indique que l'exception survient dans `displaySummaries`, lors de l'accès à `group.durations`. La cause est identifiée dans la borne `i <= groups.length` : l'index atteint une position inexistante. J'ai isolé le problème en suivant la valeur de `i` et les appels de fonctions.
+
+## Correction
+
+La boucle passe de `i <= groups.length` à une boucle `for...of`. Cette modification empêche complètement l'accès à un index situé hors limites, car chaque itération ne reçoit que les éléments réellement présents.
+
+Le tableau vide du groupe `Tests` est également traité. `computeAverage` renvoie `null` lorsqu'il ne contient aucune valeur ; `displaySummaries` affiche alors `Aucune donnée` au lieu de produire `NaN`.
+
+## Refactoring
+
+- Les noms `i`, `group` et `average` sont remplacés ou clarifiés selon leur rôle.
+- La boucle indexée est remplacée par `for...of`, plus sûre pour parcourir des tableaux.
+- Le cas des données absentes est isolé dans `computeAverage`.
+- Le formatage du résultat est centralisé dans `displaySummaries`.
+
+## Vérification
+
+Commande :
+
+```powershell
+node debugging\bugged.js
+```
+
+Résultat :
+
+```text
+Frontend -> Moyenne : 23.3 min
+Backend API -> Moyenne : 31.7 min
+Tests -> Moyenne : Aucune donnée
+```
+
+Le script se termine avec le code `0` et aucun accès hors limites.
+
+## Apport de l'intelligence artificielle
+
+L'IA a aidé à analyser la trace, à identifier l'erreur de borne liée aux indices, à distinguer le bug principal du cas `NaN` et à proposer une boucle `for...of` plus robuste. La trace du terminal et les modifications ont ensuite été vérifiées localement.
