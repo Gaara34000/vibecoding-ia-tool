@@ -1,0 +1,16 @@
+{
+  "name": "webtest-ai",
+  "version": "1.0.0",
+  "description": "> Un assistant de développement propulsé par l'IA, conçu spécifiquement pour les étudiant·e·s et développeur·euse·s en formation sur la stack **HTML5, CSS3 et JavaScript**.",
+  "main": "index.js",
+  "scripts": {
+    "lint": "eslint \"debugging/*.js\" \"specs/front/*.js\"",
+    "lint:fix": "eslint --fix \"debugging/*.js\" \"specs/front/*.js\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "eslint": "^8.57.1"
+  }
+}

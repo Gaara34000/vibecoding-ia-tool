@@ -64,3 +64,22 @@ Le script se termine avec le code `0` et aucun accès hors limites.
 ## Apport de l'intelligence artificielle
 
 L'IA a aidé à analyser la trace, à identifier l'erreur de borne liée aux indices, à distinguer le bug principal du cas `NaN` et à proposer une boucle `for...of` plus robuste. La trace du terminal et les modifications ont ensuite été vérifiées localement.
+
+## Ajout du linter
+
+ESLint 8.57.1 est installé localement dans le projet. Le manifeste [package.json](./package.json) fournit les commandes :
+
+```powershell
+npm run lint
+npm run lint:fix
+```
+
+La configuration [.eslintrc.json](./.eslintrc.json) active :
+
+- `root: true` pour faire de ce fichier la racine de la configuration ;
+- l'environnement navigateur pour analyser les scripts front-end ;
+- l'environnement Node uniquement pour les scripts du dossier `debugging` ;
+- les fonctionnalités ECMAScript 2021 ;
+- `eslint:recommended`, qui détecte notamment les variables inutilisées, les globals inconnus, les affectations suspectes et les constructions JavaScript potentiellement incorrectes.
+
+Les règles `no-undef` et `no-unused-vars`, incluses dans `eslint:recommended`, sont les plus utiles ici : elles empêchent les noms inconnus et les variables mortes dans le code JavaScript.
